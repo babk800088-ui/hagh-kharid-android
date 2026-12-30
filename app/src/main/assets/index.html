@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#101b2d">
+<title>حق‌خرید</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1423;--panel:#142238;--panel2:#1a2c45;--text:#f4f7fb;--muted:#9aabc1;--teal:#27c5b5;--gold:#ffbf69;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#14243b,#0b1423 55%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:26px 20px 18px}header small{color:var(--teal);font-size:12px}h1{font-size:27px;margin:9px 0 5px}header p{color:var(--muted);font-size:13px;margin:0}
+main{padding:0 16px 30px}.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.panel{background:var(--panel);border:1px solid #263b56;border-radius:18px;padding:16px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:8px}.stat em{font-style:normal;color:var(--teal);font-size:11px}
+.actions{display:flex;gap:10px;margin:16px 0}.btn{border:0;border-radius:13px;padding:14px 12px;font: bold 13px Tahoma;flex:1;background:var(--teal);color:#062321}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid #304762}
+h2{font-size:16px;margin:22px 2px 12px}.empty{text-align:center;padding:25px 12px;color:var(--muted);font-size:13px;line-height:2}.item{background:var(--panel);border:1px solid #263b56;border-radius:15px;padding:14px;margin-bottom:9px}.item b{font-size:14px}.item small{display:block;color:var(--muted);margin-top:7px}.tag{float:left;color:var(--teal);font-size:11px}
+dialog{width:calc(100% - 28px);max-width:440px;background:#142238;color:var(--text);border:1px solid #36506e;border-radius:20px;padding:20px}dialog::backdrop{background:#000a}label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}input,select,textarea{width:100%;padding:13px;border-radius:11px;border:1px solid #38516d;background:#0d192a;color:white;font:14px Tahoma}dialog .btn{width:100%;margin-top:14px}.close{background:transparent;color:var(--muted);border:0;font:14px Tahoma;float:left}
+footer{text-align:center;color:#71849d;font-size:10px;padding:12px}
+</style>
+</head>
+<body>
+<header><small>دستیار هوشمند خریدهای شما</small><h1>حق‌خرید</h1><p>فاکتورها و مهلت‌های مهم خریدت را یک‌جا نگه دار.</p></header>
+<main>
+<section class="summary">
+<div class="stat"><span>خریدهای ثبت‌شده</span><strong id="total">۰</strong><em>همه سوابق شما</em></div>
+<div class="stat"><span>گارانتی‌های فعال</span><strong id="active">۰</strong><em>در حال اعتبار</em></div>
+<div class="stat"><span>نزدیک پایان</span><strong id="soon">۰</strong><em>۳۰ روز آینده</em></div>
+<div class="stat"><span>مجموع مبلغ خرید</span><strong id="sum">۰</strong><em>تومان</em></div>
+</section>
+<div class="actions"><button class="btn" onclick="openForm()">＋ ثبت خرید جدید</button><button class="btn secondary" onclick="exportData()">خروجی پشتیبان</button></div>
+<h2>خریدهای من</h2>
+<div id="items" class="empty">هنوز خریدی ثبت نکرده‌ای.<br>اولین فاکتورت را اضافه کن تا مهلت گارانتی‌اش را پیگیری کنیم.</div>
+</main>
+<footer>اطلاعات این نسخه فقط روی همین دستگاه ذخیره می‌شود.</footer>
+<dialog id="form">
+<button class="close" onclick="form.close()">بستن ×</button><h2>ثبت خرید جدید</h2>
+<label>نام کالا</label><input id="name" placeholder="مثلاً گوشی موبایل">
+<label>نام فروشگاه</label><input id="shop" placeholder="نام فروشنده یا فروشگاه">
+<label>مبلغ خرید (تومان)</label><input id="price" type="number" min="0" placeholder="مثلاً ۲۵۰۰۰۰۰۰">
+<label>تاریخ خرید</label><input id="date" type="date">
+<label>پایان گارانتی</label><input id="warranty" type="date">
+<label>توضیحات (اختیاری)</label><textarea id="note" rows="2" placeholder="شماره سریال، شرایط یا توضیحات"></textarea>
+<button class="btn" onclick="save()">ذخیره خرید</button>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);let records=JSON.parse(localStorage.getItem('hagh_records')||'[]');
+function fa(n){return Number(n||0).toLocaleString('fa-IR')}
+function persist(){localStorage.setItem('hagh_records',JSON.stringify(records));render()}
+function openForm(){$('date').value=new Date().toISOString().slice(0,10);$('form').showModal()}
+function save(){let name=$('name').value.trim();if(!name){alert('نام کالا را وارد کن');return}records.unshift({id:Date.now(),name,shop:$('shop').value.trim(),price:Number($('price').value)||0,date:$('date').value,warranty:$('warranty').value,note:$('note').value.trim()});['name','shop','price','date','warranty','note'].forEach(x=>$(x).value='');$('form').close();persist()}
+function render(){let now=new Date();let active=records.filter(x=>x.warranty&&new Date(x.warranty)>=new Date(now.toDateString()));let soon=active.filter(x=>(new Date(x.warranty)-now)/86400000<=30);$('total').textContent=fa(records.length);$('active').textContent=fa(active.length);$('soon').textContent=fa(soon.length);$('sum').textContent=fa(records.reduce((a,x)=>a+x.price,0));$('items').className=records.length?'':'empty';$('items').innerHTML=records.length?records.map(x=>{let left=x.warranty?Math.ceil((new Date(x.warranty)-now)/86400000):null;return '<article class="item"><span class="tag">'+(left===null?'بدون تاریخ گارانتی':left<0?'گارانتی پایان‌یافته':left<=30?'نزدیک پایان':'گارانتی فعال')+'</span><b>'+escapeHtml(x.name)+'</b><small>'+escapeHtml(x.shop||'فروشگاه ثبت نشده')+' · '+fa(x.price)+' تومان</small><small>پایان گارانتی: '+(x.warranty||'ثبت نشده')+'</small><small><a href="#" style="color:#ff9999" onclick="remove('+x.id+');return false">حذف این خرید</a></small></article>'}).join(''):'هنوز خریدی ثبت نکرده‌ای.<br>اولین فاکتورت را اضافه کن تا مهلت گارانتی‌اش را پیگیری کنیم.'}
+function remove(id){if(confirm('این خرید حذف شود؟')){records=records.filter(x=>x.id!==id);persist()}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){let blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hagh-kharid-backup.json';a.click();URL.revokeObjectURL(url)}
+render();
+</script>
+</body></html>
