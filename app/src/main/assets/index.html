@@ -13,7 +13,7 @@ dialog{width:calc(100% - 26px);max-width:460px;max-height:90vh;overflow:auto;bac
 <input id="restore" type="file" accept=".json,application/json" hidden onchange="importData(this.files[0])">
 <h2>سوابق خرید</h2><div class="tools"><input id="search" placeholder="جست‌وجوی کالا یا فروشگاه..." oninput="render()"><select id="filter" onchange="render()"><option value="all">همه خریدها</option><option value="active">گارانتی فعال</option><option value="soon">پایان نزدیک</option><option value="expired">پایان‌یافته</option><option value="return">مهلت مرجوعی</option></select></div>
 <div id="items" class="empty">هنوز خریدی ثبت نکرده‌ای.<br>اولین فاکتورت را اضافه کن.</div><p class="notice">اطلاعات و تصاویر فقط روی همین دستگاه ذخیره می‌شوند. برای جابه‌جایی گوشی، مرتباً فایل پشتیبان بگیر.</p></main>
-<footer class="footer">حق‌خرید · دفترچه دیجیتال ضمانت و فاکتور</footer>
+<footer class="footer">حق‌خرید · دفترچه دیجیتال ضمانت و فاکتور<br><a href="privacy.html" style="color:#35d0bd">سیاست حریم خصوصی</a></footer>
 <dialog id="form"><button class="close" onclick="closeForm()">بستن ×</button><h2 id="formTitle">ثبت خرید جدید</h2><div class="formgrid">
 <div class="wide"><label>نام کالا یا خدمت *</label><input id="name" placeholder="مثلاً گوشی موبایل"></div>
 <div><label>نام فروشگاه</label><input id="shop" placeholder="فروشگاه"></div><div><label>مبلغ (تومان)</label><input id="price" type="number" min="0" inputmode="numeric" placeholder="مبلغ خرید"></div>
